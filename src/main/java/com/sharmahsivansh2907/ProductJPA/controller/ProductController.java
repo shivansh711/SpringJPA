@@ -27,7 +27,11 @@ public class ProductController {
 
     @GetMapping(path = "/getAllProducts")
     public List<Product> getAllProductSortBy(@RequestParam(defaultValue = "ID") String sortBy){
-        return productRepository.findBy(Sort.by(Sort.Direction.DESC ,sortBy, "price"));
+//        return productRepository.findBy(Sort.by(Sort.Direction.DESC ,sortBy, "price"));
+        return productRepository.findBy(Sort.by(
+                Sort.Order.desc(sortBy),
+                Sort.Order.asc("price")
+        ));
     }
 
 }
