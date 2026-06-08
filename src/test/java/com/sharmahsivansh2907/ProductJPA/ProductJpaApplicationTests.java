@@ -70,7 +70,7 @@ class ProductJpaApplicationTests {
 
 	@Test
 	void getRepositoryByTitleContainingIgnoreCase(){
-		List<Product> entities = productRepository.findByTitleContainingIgnoreCase("Biscuits");
+		List<Product> entities = productRepository.findByTitleContainingIgnoreCase("Biscuits",null);
 		System.out.println(entities);
 	}
 
